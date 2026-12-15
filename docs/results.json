@@ -1,0 +1,1659 @@
+{
+  "maturity_level": 5,
+  "claim": "Validated prototype: seasonal-baseline ILI outbreak alerts with conformal false-alarm control on real CDC FluView ILINet public percentages (software study; not clinical use, not hospital HAI surveillance, not deployment).",
+  "mutex_note": "Distinct from HAI Sentinel (hospital-acquired infection cluster scan + antibiograms). EpiWatch uses population outpatient ILINet syndromic percentages only.",
+  "dataset": {
+    "name": "CDC FluView ILINet via Delphi Epidata",
+    "csv": "data/public/fluview_ilinet_weekly.csv",
+    "signal": "ili_pct (outpatient ILI visit percentage)",
+    "regions_primary": [
+      "hhs1",
+      "hhs2",
+      "hhs3",
+      "hhs4",
+      "hhs5",
+      "hhs6",
+      "hhs7",
+      "hhs8",
+      "hhs9",
+      "hhs10"
+    ],
+    "external_regions": [
+      "hhs6",
+      "hhs7",
+      "hhs8",
+      "hhs9",
+      "hhs10",
+      "nat"
+    ],
+    "epiweek_range": [
+      201040,
+      201939
+    ],
+    "n_rows": 5159
+  },
+  "label_definition": "Reference elevated weeks: ILI% exceeds off-season (MMWR weeks 22\u201335) mean+2SD from prior seasons, lasting \u22652 consecutive weeks (CDC-style baseline; threshold family related but calendar construction differs from the seasonal \u00b12-week residual detector).",
+  "conformal_z_temporal_cal": 3.3,
+  "conformal_z_external_cal": 5.9,
+  "protocols": {
+    "temporal_heldout_seasons_2015_2018_all_hhs": {
+      "seasonal_residual_z3": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.5900000000000001,
+          "ci95": [
+            0.476625,
+            0.6916666666666667
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.5,
+            "hhs2": 0.6,
+            "hhs3": 0.75,
+            "hhs4": 0.6666666666666666,
+            "hhs5": 0.75,
+            "hhs6": 0.6666666666666666,
+            "hhs7": 0.8,
+            "hhs8": 0.5,
+            "hhs9": 0.16666666666666666,
+            "hhs10": 0.5
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 11.65,
+          "ci95": [
+            7.99875,
+            15.251249999999999
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 5.0,
+            "hhs2": 12.0,
+            "hhs3": 22.0,
+            "hhs4": 16.5,
+            "hhs5": 15.0,
+            "hhs6": 14.0,
+            "hhs7": 6.0,
+            "hhs8": 0.0,
+            "hhs9": 9.0,
+            "hhs10": 17.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.03054545454545455,
+          "ci95": [
+            0.008,
+            0.06000000000000001
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.08,
+            "hhs2": 0.0,
+            "hhs3": 0.04,
+            "hhs4": 0.14,
+            "hhs5": 0.0,
+            "hhs6": 0.0,
+            "hhs7": 0.045454545454545456,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.18360349210075103,
+          "ci95": [
+            -0.10789202675596987,
+            0.42391644632301984
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.30335050974453615,
+            "hhs2": 0.30153724716590324,
+            "hhs3": 0.3913394906371437,
+            "hhs4": 0.2213963992290665,
+            "hhs5": 0.5934362644060731,
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs1": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 5.0,
+            "summer_false_alarm_rate": 0.08,
+            "summer_false_alarms": 4,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 19,
+            "forecast_gain": 0.30335050974453615,
+            "forecast_mae_model": 33.40652008740654,
+            "forecast_mae_baseline": 47.953125
+          },
+          "hhs2": {
+            "n_events": 5,
+            "event_recall": 0.6,
+            "median_detection_delay_weeks": 12.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 10,
+            "forecast_gain": 0.30153724716590324,
+            "forecast_mae_model": 158.32186180256627,
+            "forecast_mae_baseline": 226.671875
+          },
+          "hhs3": {
+            "n_events": 4,
+            "event_recall": 0.75,
+            "median_detection_delay_weeks": 22.0,
+            "summer_false_alarm_rate": 0.04,
+            "summer_false_alarms": 2,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 23,
+            "forecast_gain": 0.3913394906371437,
+            "forecast_mae_model": 166.6208144380819,
+            "forecast_mae_baseline": 273.75
+          },
+          "hhs4": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 16.5,
+            "summer_false_alarm_rate": 0.14,
+            "summer_false_alarms": 7,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 36,
+            "forecast_gain": 0.2213963992290665,
+            "forecast_mae_model": 415.19037011110026,
+            "forecast_mae_baseline": 533.25
+          },
+          "hhs5": {
+            "n_events": 4,
+            "event_recall": 0.75,
+            "median_detection_delay_weeks": 15.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 56,
+            "n_alerts_in_window": 11,
+            "forecast_gain": 0.5934362644060731,
+            "forecast_mae_model": 73.19071249180669,
+            "forecast_mae_baseline": 180.02272727272728
+          },
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 14.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 16,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.8,
+            "median_detection_delay_weeks": 6.0,
+            "summer_false_alarm_rate": 0.045454545454545456,
+            "summer_false_alarms": 2,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 17,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 0.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 41,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 9.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 2,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 17.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 11,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "conformal_seasonal": {
+        "z": 3.3,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.5900000000000001,
+          "ci95": [
+            0.476625,
+            0.6916666666666667
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.5,
+            "hhs2": 0.6,
+            "hhs3": 0.75,
+            "hhs4": 0.6666666666666666,
+            "hhs5": 0.75,
+            "hhs6": 0.6666666666666666,
+            "hhs7": 0.8,
+            "hhs8": 0.5,
+            "hhs9": 0.16666666666666666,
+            "hhs10": 0.5
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 12.25,
+          "ci95": [
+            8.198749999999999,
+            16.2
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 5.0,
+            "hhs2": 12.0,
+            "hhs3": 23.0,
+            "hhs4": 18.0,
+            "hhs5": 16.0,
+            "hhs6": 14.5,
+            "hhs7": 6.0,
+            "hhs8": 0.0,
+            "hhs9": 9.0,
+            "hhs10": 19.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.026545454545454546,
+          "ci95": [
+            0.004545454545454545,
+            0.05600000000000001
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.06,
+            "hhs2": 0.0,
+            "hhs3": 0.02,
+            "hhs4": 0.14,
+            "hhs5": 0.0,
+            "hhs6": 0.0,
+            "hhs7": 0.045454545454545456,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.18360349210075103,
+          "ci95": [
+            -0.10789202675596987,
+            0.42391644632301984
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.30335050974453615,
+            "hhs2": 0.30153724716590324,
+            "hhs3": 0.3913394906371437,
+            "hhs4": 0.2213963992290665,
+            "hhs5": 0.5934362644060731,
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs1": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 5.0,
+            "summer_false_alarm_rate": 0.06,
+            "summer_false_alarms": 3,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 15,
+            "forecast_gain": 0.30335050974453615,
+            "forecast_mae_model": 33.40652008740654,
+            "forecast_mae_baseline": 47.953125
+          },
+          "hhs2": {
+            "n_events": 5,
+            "event_recall": 0.6,
+            "median_detection_delay_weeks": 12.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 9,
+            "forecast_gain": 0.30153724716590324,
+            "forecast_mae_model": 158.32186180256627,
+            "forecast_mae_baseline": 226.671875
+          },
+          "hhs3": {
+            "n_events": 4,
+            "event_recall": 0.75,
+            "median_detection_delay_weeks": 23.0,
+            "summer_false_alarm_rate": 0.02,
+            "summer_false_alarms": 1,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 18,
+            "forecast_gain": 0.3913394906371437,
+            "forecast_mae_model": 166.6208144380819,
+            "forecast_mae_baseline": 273.75
+          },
+          "hhs4": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 18.0,
+            "summer_false_alarm_rate": 0.14,
+            "summer_false_alarms": 7,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 33,
+            "forecast_gain": 0.2213963992290665,
+            "forecast_mae_model": 415.19037011110026,
+            "forecast_mae_baseline": 533.25
+          },
+          "hhs5": {
+            "n_events": 4,
+            "event_recall": 0.75,
+            "median_detection_delay_weeks": 16.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 56,
+            "n_alerts_in_window": 8,
+            "forecast_gain": 0.5934362644060731,
+            "forecast_mae_model": 73.19071249180669,
+            "forecast_mae_baseline": 180.02272727272728
+          },
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 14.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 13,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.8,
+            "median_detection_delay_weeks": 6.0,
+            "summer_false_alarm_rate": 0.045454545454545456,
+            "summer_false_alarms": 2,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 15,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 0.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 38,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 9.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 2,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 19.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 9,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "ewma": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.03333333333333333,
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.0,
+            "hhs2": 0.0,
+            "hhs3": 0.0,
+            "hhs4": 0.0,
+            "hhs5": 0.0,
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.16666666666666666,
+            "hhs10": 0.16666666666666666
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 5.0,
+          "ci95": [
+            2.0,
+            8.0
+          ],
+          "n": 2,
+          "per_region": {
+            "hhs1": null,
+            "hhs2": null,
+            "hhs3": null,
+            "hhs4": null,
+            "hhs5": null,
+            "hhs6": null,
+            "hhs7": null,
+            "hhs8": null,
+            "hhs9": 8.0,
+            "hhs10": 2.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.0,
+            "hhs2": 0.0,
+            "hhs3": 0.0,
+            "hhs4": 0.0,
+            "hhs5": 0.0,
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.18360349210075103,
+          "ci95": [
+            -0.10789202675596987,
+            0.42391644632301984
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.30335050974453615,
+            "hhs2": 0.30153724716590324,
+            "hhs3": 0.3913394906371437,
+            "hhs4": 0.2213963992290665,
+            "hhs5": 0.5934362644060731,
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs1": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.30335050974453615,
+            "forecast_mae_model": 33.40652008740654,
+            "forecast_mae_baseline": 47.953125
+          },
+          "hhs2": {
+            "n_events": 5,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.30153724716590324,
+            "forecast_mae_model": 158.32186180256627,
+            "forecast_mae_baseline": 226.671875
+          },
+          "hhs3": {
+            "n_events": 4,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.3913394906371437,
+            "forecast_mae_model": 166.6208144380819,
+            "forecast_mae_baseline": 273.75
+          },
+          "hhs4": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.2213963992290665,
+            "forecast_mae_model": 415.19037011110026,
+            "forecast_mae_baseline": 533.25
+          },
+          "hhs5": {
+            "n_events": 4,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 56,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.5934362644060731,
+            "forecast_mae_model": 73.19071249180669,
+            "forecast_mae_baseline": 180.02272727272728
+          },
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 0,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 8.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 2,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 2.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 1,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "rolling_zscore": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.525,
+          "ci95": [
+            0.45666666666666667,
+            0.6000416666666666
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.5,
+            "hhs2": 0.6,
+            "hhs3": 0.5,
+            "hhs4": 0.5,
+            "hhs5": 0.75,
+            "hhs6": 0.5,
+            "hhs7": 0.4,
+            "hhs8": 0.5,
+            "hhs9": 0.3333333333333333,
+            "hhs10": 0.6666666666666666
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 13.85,
+          "ci95": [
+            12.15,
+            15.45
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 15.0,
+            "hhs2": 13.0,
+            "hhs3": 17.5,
+            "hhs4": 17.0,
+            "hhs5": 16.0,
+            "hhs6": 13.0,
+            "hhs7": 15.5,
+            "hhs8": 12.0,
+            "hhs9": 10.5,
+            "hhs10": 9.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.0,
+            "hhs2": 0.0,
+            "hhs3": 0.0,
+            "hhs4": 0.0,
+            "hhs5": 0.0,
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.18360349210075103,
+          "ci95": [
+            -0.10789202675596987,
+            0.42391644632301984
+          ],
+          "n": 10,
+          "per_region": {
+            "hhs1": 0.30335050974453615,
+            "hhs2": 0.30153724716590324,
+            "hhs3": 0.3913394906371437,
+            "hhs4": 0.2213963992290665,
+            "hhs5": 0.5934362644060731,
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs1": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 15.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 6,
+            "forecast_gain": 0.30335050974453615,
+            "forecast_mae_model": 33.40652008740654,
+            "forecast_mae_baseline": 47.953125
+          },
+          "hhs2": {
+            "n_events": 5,
+            "event_recall": 0.6,
+            "median_detection_delay_weeks": 13.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 7,
+            "forecast_gain": 0.30153724716590324,
+            "forecast_mae_model": 158.32186180256627,
+            "forecast_mae_baseline": 226.671875
+          },
+          "hhs3": {
+            "n_events": 4,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 17.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 9,
+            "forecast_gain": 0.3913394906371437,
+            "forecast_mae_model": 166.6208144380819,
+            "forecast_mae_baseline": 273.75
+          },
+          "hhs4": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 17.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 50,
+            "n_alerts_in_window": 10,
+            "forecast_gain": 0.2213963992290665,
+            "forecast_mae_model": 415.19037011110026,
+            "forecast_mae_baseline": 533.25
+          },
+          "hhs5": {
+            "n_events": 4,
+            "event_recall": 0.75,
+            "median_detection_delay_weeks": 16.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 56,
+            "n_alerts_in_window": 6,
+            "forecast_gain": 0.5934362644060731,
+            "forecast_mae_model": 73.19071249180669,
+            "forecast_mae_baseline": 180.02272727272728
+          },
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 13.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 8,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.4,
+            "median_detection_delay_weeks": 15.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 6,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 12.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 4,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.3333333333333333,
+            "median_detection_delay_weeks": 10.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 6,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 9.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 8,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      }
+    },
+    "external_geography_hhs6_10": {
+      "seasonal_residual_z3": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.5266666666666666,
+          "ci95": [
+            0.33333333333333337,
+            0.7133333333333333
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.6666666666666666,
+            "hhs7": 0.8,
+            "hhs8": 0.5,
+            "hhs9": 0.16666666666666666,
+            "hhs10": 0.5
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 9.2,
+          "ci95": [
+            4.0,
+            14.2
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 14.0,
+            "hhs7": 6.0,
+            "hhs8": 0.0,
+            "hhs9": 9.0,
+            "hhs10": 17.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.00909090909090909,
+          "ci95": [
+            0.0,
+            0.02727272727272727
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.045454545454545456,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.0049950019649574575,
+          "ci95": [
+            -0.4244856018274934,
+            0.41807727054293753
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 14.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 16,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.8,
+            "median_detection_delay_weeks": 6.0,
+            "summer_false_alarm_rate": 0.045454545454545456,
+            "summer_false_alarms": 2,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 17,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 0.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 41,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 9.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 2,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 17.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 11,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "conformal_seasonal": {
+        "z": 5.9,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.14666666666666667,
+          "ci95": [
+            0.03333333333333333,
+            0.2733333333333333
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.4,
+            "hhs8": 0.16666666666666666,
+            "hhs9": 0.0,
+            "hhs10": 0.16666666666666666
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 4.0,
+          "ci95": [
+            0.0,
+            10.0
+          ],
+          "n": 3,
+          "per_region": {
+            "hhs6": null,
+            "hhs7": 0.0,
+            "hhs8": 2.0,
+            "hhs9": null,
+            "hhs10": 10.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.004545454545454545,
+          "ci95": [
+            0.0,
+            0.013636363636363636
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.022727272727272728,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.0049950019649574575,
+          "ci95": [
+            -0.4244856018274934,
+            0.41807727054293753
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.4,
+            "median_detection_delay_weeks": 0.0,
+            "summer_false_alarm_rate": 0.022727272727272728,
+            "summer_false_alarms": 1,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 4,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 2.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 5,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 10.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 1,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "ewma": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.06666666666666667,
+          "ci95": [
+            0.0,
+            0.13333333333333333
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.16666666666666666,
+            "hhs10": 0.16666666666666666
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 5.0,
+          "ci95": [
+            2.0,
+            8.0
+          ],
+          "n": 2,
+          "per_region": {
+            "hhs6": null,
+            "hhs7": null,
+            "hhs8": null,
+            "hhs9": 8.0,
+            "hhs10": 2.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.0049950019649574575,
+          "ci95": [
+            -0.4244856018274934,
+            0.41807727054293753
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 0,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 8.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 2,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.16666666666666666,
+            "median_detection_delay_weeks": 2.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 1,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      },
+      "rolling_zscore": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.48,
+          "ci95": [
+            0.393,
+            0.58
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.5,
+            "hhs7": 0.4,
+            "hhs8": 0.5,
+            "hhs9": 0.3333333333333333,
+            "hhs10": 0.6666666666666666
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 12.0,
+          "ci95": [
+            10.2,
+            14.0
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 13.0,
+            "hhs7": 15.5,
+            "hhs8": 12.0,
+            "hhs9": 10.5,
+            "hhs10": 9.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.0,
+            "hhs7": 0.0,
+            "hhs8": 0.0,
+            "hhs9": 0.0,
+            "hhs10": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.0049950019649574575,
+          "ci95": [
+            -0.4244856018274934,
+            0.41807727054293753
+          ],
+          "n": 5,
+          "per_region": {
+            "hhs6": 0.4277734760211086,
+            "hhs7": -0.6383691270262013,
+            "hhs8": 0.22270502382347823,
+            "hhs9": 0.5817869389846497,
+            "hhs10": -0.568921301978248
+          }
+        },
+        "per_region": {
+          "hhs6": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 13.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 52,
+            "n_alerts_in_window": 8,
+            "forecast_gain": 0.4277734760211086,
+            "forecast_mae_model": 136.23759825064107,
+            "forecast_mae_baseline": 238.08333333333334
+          },
+          "hhs7": {
+            "n_events": 5,
+            "event_recall": 0.4,
+            "median_detection_delay_weeks": 15.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 44,
+            "n_alerts_in_window": 6,
+            "forecast_gain": -0.6383691270262013,
+            "forecast_mae_model": 12.33896748791608,
+            "forecast_mae_baseline": 7.53125
+          },
+          "hhs8": {
+            "n_events": 6,
+            "event_recall": 0.5,
+            "median_detection_delay_weeks": 12.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 48,
+            "n_alerts_in_window": 4,
+            "forecast_gain": 0.22270502382347823,
+            "forecast_mae_model": 68.51678557046908,
+            "forecast_mae_baseline": 88.14772727272727
+          },
+          "hhs9": {
+            "n_events": 6,
+            "event_recall": 0.3333333333333333,
+            "median_detection_delay_weeks": 10.5,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 6,
+            "forecast_gain": 0.5817869389846497,
+            "forecast_mae_model": 85.1690898757761,
+            "forecast_mae_baseline": 203.65
+          },
+          "hhs10": {
+            "n_events": 6,
+            "event_recall": 0.6666666666666666,
+            "median_detection_delay_weeks": 9.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 53,
+            "n_alerts_in_window": 8,
+            "forecast_gain": -0.568921301978248,
+            "forecast_mae_model": 46.66032295210309,
+            "forecast_mae_baseline": 29.740384615384617
+          }
+        }
+      }
+    },
+    "national_aggregate": {
+      "seasonal_residual_z3": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.6,
+          "ci95": [
+            0.6,
+            0.6
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.6
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 20.0,
+          "ci95": [
+            20.0,
+            20.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 20.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.46844636672965323,
+          "ci95": [
+            0.46844636672965323,
+            0.46844636672965323
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.46844636672965323
+          }
+        },
+        "per_region": {
+          "nat": {
+            "n_events": 5,
+            "event_recall": 0.6,
+            "median_detection_delay_weeks": 20.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 51,
+            "n_alerts_in_window": 15,
+            "forecast_gain": 0.46844636672965323,
+            "forecast_mae_model": 1095.1998171493908,
+            "forecast_mae_baseline": 2060.375
+          }
+        }
+      },
+      "conformal_seasonal": {
+        "z": 5.9,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": null,
+          "ci95": [
+            null,
+            null
+          ],
+          "n": 0
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.46844636672965323,
+          "ci95": [
+            0.46844636672965323,
+            0.46844636672965323
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.46844636672965323
+          }
+        },
+        "per_region": {
+          "nat": {
+            "n_events": 5,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 51,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.46844636672965323,
+            "forecast_mae_model": 1095.1998171493908,
+            "forecast_mae_baseline": 2060.375
+          }
+        }
+      },
+      "ewma": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": null,
+          "ci95": [
+            null,
+            null
+          ],
+          "n": 0
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.46844636672965323,
+          "ci95": [
+            0.46844636672965323,
+            0.46844636672965323
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.46844636672965323
+          }
+        },
+        "per_region": {
+          "nat": {
+            "n_events": 5,
+            "event_recall": 0.0,
+            "median_detection_delay_weeks": null,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 51,
+            "n_alerts_in_window": 0,
+            "forecast_gain": 0.46844636672965323,
+            "forecast_mae_model": 1095.1998171493908,
+            "forecast_mae_baseline": 2060.375
+          }
+        }
+      },
+      "rolling_zscore": {
+        "z": 3.0,
+        "signal": "ili_pct",
+        "event_recall": {
+          "mean": 0.6,
+          "ci95": [
+            0.6,
+            0.6
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.6
+          }
+        },
+        "median_detection_delay_weeks": {
+          "mean": 20.0,
+          "ci95": [
+            20.0,
+            20.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 20.0
+          }
+        },
+        "summer_false_alarm_rate": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.0
+          }
+        },
+        "forecast_gain": {
+          "mean": 0.46844636672965323,
+          "ci95": [
+            0.46844636672965323,
+            0.46844636672965323
+          ],
+          "n": 1,
+          "per_region": {
+            "nat": 0.46844636672965323
+          }
+        },
+        "per_region": {
+          "nat": {
+            "n_events": 5,
+            "event_recall": 0.6,
+            "median_detection_delay_weeks": 20.0,
+            "summer_false_alarm_rate": 0.0,
+            "summer_false_alarms": 0,
+            "summer_weeks": 51,
+            "n_alerts_in_window": 5,
+            "forecast_gain": 0.46844636672965323,
+            "forecast_mae_model": 1095.1998171493908,
+            "forecast_mae_baseline": 2060.375
+          }
+        }
+      }
+    }
+  },
+  "controlled_spike_stress_on_real_baselines": {
+    "n_regions": 10,
+    "outbreak_recall_mean": 0.6616666666666667,
+    "outbreak_recall_ci95": [
+      0.4849583333333333,
+      0.825
+    ],
+    "summer_false_alarm_rate_mean": 0.015769855205763898,
+    "summer_false_alarm_rate_ci95": [
+      0.005634920634920634,
+      0.02684510221999247
+    ],
+    "z": 3.3,
+    "note": "Spikes injected on real FluView ILI% baselines for controlled ground truth; not real outbreaks."
+  },
+  "headline": {
+    "conformal_z": 3.3,
+    "temporal_event_recall": 0.5900000000000001,
+    "temporal_event_recall_ci95": [
+      0.476625,
+      0.6916666666666667
+    ],
+    "temporal_summer_far": 0.026545454545454546,
+    "temporal_summer_far_ci95": [
+      0.004545454545454545,
+      0.05600000000000001
+    ],
+    "temporal_median_delay_weeks": 12.25,
+    "temporal_forecast_gain": 0.18360349210075103,
+    "vs_fixed_z3_summer_far": 0.03054545454545455,
+    "vs_fixed_z3_recall": 0.5900000000000001,
+    "vs_ewma_summer_far": 0.0,
+    "vs_ewma_recall": 0.03333333333333333,
+    "external_geo_event_recall": 0.14666666666666667,
+    "external_geo_summer_far": 0.004545454545454545,
+    "stress_recall": 0.6616666666666667,
+    "stress_far": 0.015769855205763898
+  },
+  "figures": [
+    "docs/figures/fig1_series_alerts.png",
+    "docs/figures/fig2_method_comparison.png",
+    "docs/figures/fig3_external_geography.png"
+  ]
+}
