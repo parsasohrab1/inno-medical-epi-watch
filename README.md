@@ -1,52 +1,63 @@
-# inno-medical-epi-watch
+# inno-medical-epi-watch (EpiWatch)
 
-**پایش اپیدمیولوژیک برای وزارت**
+Epidemiological monitoring & early-warning prototype for outpatient influenza-like illness (ILI) time series.
 
-> وضعیت: **TRL 4** — نمونه‌ی آزمایشگاهی با اعتبارسنجی اجزا روی **داده‌ی مصنوعی** (بدون داده‌ی بیمار). برای ارزیابی بالینی یا میدانی آماده نیست. ← [مستندات TRL](docs/TRL.md)
+**Maturity level 5** — validated prototype on **real public CDC FluView ILINet** data (via Delphi Epidata), with a one-command reproducible pipeline, held-out temporal and external-geography evaluation, baselines, bootstrap uncertainty, figures, and `docs/results.json`.  
+This is a **software methods** study. It is **not** clinical decision support, not Ministry deployment, not closed-loop control, and **not** hospital HAI cluster detection (that product line is HAI Sentinel).
 
-## نیاز شناسایی‌شده
-پراکندگی داده‌ی بیماری‌های واگیر و غیرواگیر و تأخیر در گزارش استانی.
+## Maturity level 5 evidence
 
-## محصول
-داشبورد و پیش‌بینی روند بیماری‌ها در سطح استان و شهرستان.
+| Item | Detail |
+|---|---|
+| Dataset | CDC FluView ILINet outpatient ILI% / visit counts, HHS regions 1–10 + national, epiweeks 201040–201939 |
+| Source URL | https://api.delphi.cmu.edu/epidata/fluview/ (CDC FluView portal: https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html) |
+| Licence | U.S. Government public domain / CDC surveillance redistributed by Delphi |
+| Manifest | `data/public/DATA_MANIFEST.json` (download timestamp, sha256) |
+| One command | `PYTHONPATH=src python3 -m inno_medical_epi_watch maturity5` |
+| Results | `docs/results.json`, `docs/MATURITY5.md`, `docs/figures/` |
+| Protocols | Temporal held-out seasons 2015–2018; external geography HHS 6–10; national aggregate; controlled spike stress on real baselines |
+| Baselines | Fixed seasonal residual (z=3), EWMA, rolling z-score |
+| Method | Seasonal ±2-week baseline on ILI% with **conformal-calibrated** residual threshold targeting ≤1% summer FAR on calibration regions/seasons |
 
-## کاربران و ذی‌نفعان
-معاونت بهداشت، مراکز بهداشت استان
+### Headline metrics (from the last local run; see `docs/results.json`)
 
-## قابلیت‌های هدف
-- پیش‌بینی روند بیماری‌های منتخب
-- تشخیص جهش غیرعادی
-- گزارش استانی خودکار
+- Conformal z ≈ **3.30** (HHS 1–5, seasons ≤2014, target summer FAR ≤1%)
+- Temporal event recall vs CDC-style elevated windows: **0.590** (95% CI ≈ 0.48–0.69)
+- Temporal summer FAR: **0.027** (95% CI ≈ 0.005–0.056)
+- Forecast MAE gain (4-week) vs trailing mean: **0.184**
+- External geography (HHS 6–10) recall / summer FAR: **0.147** / **0.005** (honest geographic transfer gap)
+- Controlled spike stress recall / summer FAR: **0.662** / **0.016**
 
-## داده
-گزارش مراکز بهداشت، سن، جنس، منطقه. در مراحل اولیه فقط داده‌ی مصنوعی یا بی‌نام‌شده استفاده می‌شود.
+Re-run the command above to regenerate numbers and figures; manuscript packs must match `docs/results.json`.
 
-## ریسک‌ها و محدودیت‌ها
-تأخیر و ناقص بودن گزارش‌ها؛ تفاوت تعریف مورد.
+## Quick start
 
-## مسیر پیشنهادی
-1. ✅ TRL 1 → 2: تعریف نیاز و معیار موفقیت (جدول معیارها در [docs/TRL.md](docs/TRL.md)).
-2. ✅ TRL 3: نمونه‌ی آزمایشگاهی روی داده‌ی مصنوعی همراه با تست.
-3. ✅ TRL 4: اعتبارسنجی اجزا در آزمایشگاه با تست‌های خودکار (CI روی هر push).
-4. ⬜ TRL 5: اعتبارسنجی در محیط مرتبط با داده‌ی واقعی بی‌نام‌شده — نیازمندی‌ها در [docs/TRL.md](docs/TRL.md).
-
-## یادداشت
-این ریپو بخشی از مجموعه‌ی `inno-medical-*` برای دانشگاه‌های علوم پزشکی و وزارت بهداشت است. هیچ‌یک از خروجی‌ها جایگزین قضاوت بالینی نیست.
-
-## راه‌اندازی سریع
 ```bash
-pip install -r requirements.txt           # فقط numpy
+pip install -r requirements.txt
 export PYTHONPATH=src
-python -m inno_medical_epi_watch generate --out data/sample # تولید داده‌ی مصنوعی (قطعی با seed)
-python -m inno_medical_epi_watch validate                   # اجرای معیارهای TRL 4 روی ۳ seed
-python -m inno_medical_epi_watch demo
-python -m unittest discover -s tests -v
+python3 -m inno_medical_epi_watch maturity5   # download FluView + evaluate + figures
+python3 -m unittest discover -s tests -v
+# Optional synthetic lab checks (not maturity level 5):
+python3 -m inno_medical_epi_watch validate
+python3 -m inno_medical_epi_watch demo
 ```
 
-## آنچه پیاده‌سازی شده
-تشخیص جهش با انتظار فصلی (۳ سال قبل، ±۲ هفته) و آستانه‌ی پواسون، پیش‌بینی ۴ هفته‌ای، `provincial_report` برای گزارش استانی.
+## What is implemented
 
-## نتیجه‌ی اعتبارسنجی (داده‌ی مصنوعی)
-نتیجه‌ی کامل: [docs/VALIDATION.md](docs/VALIDATION.md) · کارت داده: [docs/DATA_CARD.md](docs/DATA_CARD.md)
+- Seasonal-baseline residual alerts on ILI% with conformal false-alarm calibration
+- Short-horizon (4-week) count forecast helper
+- Provincial/region report helper (synthetic demo path)
+- Public FluView download + dedupe + checksum manifest
+- Held-out / external evaluation harness writing `docs/results.json`
 
-> ⚠️ همه‌ی اعداد روی داده‌ی مصنوعی‌اند و ادعای عملکرد بالینی یا میدانی نیستند.
+## Limits (read before citing)
+
+- Public outpatient ILINet percentages are **not** culture-confirmed outbreaks.
+- Reference “elevated” labels use a CDC-style off-season mean+2SD rule (≥2 consecutive weeks)—useful for software comparison, not a clinical gold standard.
+- External-geography recall is substantially lower than temporal held-out recall; do not claim nationwide plug-and-play performance.
+- COVID-era disruption is outside the primary 2010–2019 evaluation window.
+- No plant/hospital deployment claims; no HAI antibiogram / ward-cluster claims (mutex with HAI Sentinel).
+
+## Author
+
+Mohammad Parsa Sohrabi (محمد پارسا سهرابی) — independent researcher.

@@ -1,6 +1,7 @@
 """Syndromic surveillance: outbreak detection, short-term forecast and provincial report.
 
-Lab prototype on SYNTHETIC data only (TRL 4).
+Synthetic generators remain for unit tests. Maturity level 5 evidence uses real FluView
+public data via `evaluate_public` / `python -m inno_medical_epi_watch maturity5`.
 """
 import numpy as np
 

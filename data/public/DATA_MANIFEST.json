@@ -1,0 +1,37 @@
+{
+  "dataset": "CDC FluView ILINet (via Delphi Epidata API)",
+  "source_url": "https://api.delphi.cmu.edu/epidata/fluview/",
+  "portal": "https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html",
+  "licence": "U.S. Government public domain / CDC FluView outpatient ILI surveillance; redistributed by Delphi Epidata",
+  "regions": [
+    "hhs1",
+    "hhs2",
+    "hhs3",
+    "hhs4",
+    "hhs5",
+    "hhs6",
+    "hhs7",
+    "hhs8",
+    "hhs9",
+    "hhs10",
+    "nat"
+  ],
+  "epiweek_start": 201040,
+  "epiweek_end": 201939,
+  "downloaded_at_utc": "2026-12-15T06:51:42Z",
+  "n_raw_rows": 5159,
+  "n_deduped_rows": 5159,
+  "files": {
+    "raw_json": {
+      "path": "data/public/fluview_ilinet_raw.json",
+      "sha256": "d7c653ee4cdc9960423c1358e279e0eb75e0fdd2b6fe0dd287ef0c1528c5ef11",
+      "bytes": 1549863
+    },
+    "weekly_csv": {
+      "path": "data/public/fluview_ilinet_weekly.csv",
+      "sha256": "429ef41d0cbb77552196148c8ec0d93ace9531e1e97531c322ead3170e0a8010",
+      "bytes": 283011
+    }
+  },
+  "notes": "ILINet outpatient influenza-like illness counts and percentages by HHS region and national aggregate. Used for software validation of seasonal-baseline alerts; not clinical decision support and not hospital HAI surveillance."
+}
